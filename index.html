@@ -669,9 +669,9 @@ function shuffle(arr){
 
 async function loadState(){
   try{
-    const res = await window.storage.get(STORAGE_KEY, false);
-    if(res && res.value){
-      return JSON.parse(res.value);
+    const raw = window.localStorage.getItem(STORAGE_KEY);
+    if(raw){
+      return JSON.parse(raw);
     }
   }catch(e){
     if(memoryState) return memoryState;
@@ -682,7 +682,7 @@ async function loadState(){
 async function saveState(state){
   memoryState = state;
   try{
-    await window.storage.set(STORAGE_KEY, JSON.stringify(state), false);
+    window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   }catch(e){
     /* keep going in memory only */
   }
@@ -691,7 +691,7 @@ async function saveState(state){
 async function clearState(){
   memoryState = null;
   try{
-    await window.storage.delete(STORAGE_KEY, false);
+    window.localStorage.removeItem(STORAGE_KEY);
   }catch(e){}
 }
 
