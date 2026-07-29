@@ -1,0 +1,885 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Notes For Maham</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600&family=Nunito:ital,wght@0,400;0,600;0,700;1,600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FFF0F5;
+    --paper:#FFFAFC;
+    --blush:#FFD9E3;
+    --blush-deep:#FF8FAE;
+    --lavender:#FFC1D6;
+    --lavender-deep:#FF7DA0;
+    --plum:#5C2A44;
+    --plum-soft:#9C5A78;
+    --gold:#F4C95D;
+    --shadow:rgba(92,42,68,0.15);
+  }
+  *{box-sizing:border-box; -webkit-tap-highlight-color:transparent;}
+  html,body{
+    margin:0;
+    min-height:100vh;
+    min-height:100dvh;
+    background:var(--cream);
+    font-family:'Nunito',sans-serif;
+    color:var(--plum);
+    display:flex;
+    justify-content:center;
+    overflow-x:hidden;
+  }
+  body{
+    width:100%;
+    padding:calc(env(safe-area-inset-top) + 40px) calc(env(safe-area-inset-right) + 16px) calc(env(safe-area-inset-bottom) + 56px) calc(env(safe-area-inset-left) + 16px);
+  }
+  .wrap{
+    max-width:520px;
+    width:100%;
+    margin:0 auto;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+  }
+  .eyebrow{
+    font-size:13px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--blush-deep);
+    font-weight:700;
+    margin-bottom:6px;
+  }
+  h1{
+    font-family:'Fredoka',sans-serif;
+    font-weight:600;
+    font-size:34px;
+    margin:0 0 8px;
+    text-align:center;
+    color:var(--plum);
+  }
+  .sub{
+    font-size:15px;
+    color:var(--plum-soft);
+    text-align:center;
+    margin:0 0 44px;
+    max-width:340px;
+    line-height:1.5;
+  }
+
+  /* ---- box scene ---- */
+  .scene-frame{
+    position:relative;
+    width:100%;
+    display:flex;
+    justify-content:center;
+    margin-bottom:18px;
+  }
+  .scene{
+    position:relative;
+    width:320px;
+    height:380px;
+    flex:none;
+    transform-origin:top center;
+  }
+  .sparkle{
+    position:absolute;
+    font-size:16px;
+    opacity:0;
+    pointer-events:none;
+    color:var(--gold);
+  }
+  .ground{
+    position:absolute;
+    bottom:6px;
+    left:50%;
+    width:200px;
+    height:26px;
+    margin-left:-100px;
+    background:radial-gradient(ellipse at center, rgba(74,51,85,0.22) 0%, rgba(74,51,85,0) 70%);
+    z-index:0;
+  }
+  .box{
+    position:absolute;
+    bottom:26px;
+    left:50%;
+    transform:translateX(-50%);
+    width:230px;
+    height:150px;
+    cursor:pointer;
+    transform-origin:center bottom;
+    touch-action:manipulation;
+    -webkit-user-select:none;
+    user-select:none;
+  }
+  .box.shaking{ animation:shake 0.55s ease; }
+  @keyframes shake{
+    0%,100%{ transform:translateX(-50%) rotate(0deg); }
+    15%{ transform:translateX(-50%) rotate(-5deg); }
+    30%{ transform:translateX(-50%) rotate(4deg); }
+    45%{ transform:translateX(-50%) rotate(-4deg); }
+    60%{ transform:translateX(-50%) rotate(3deg); }
+    75%{ transform:translateX(-50%) rotate(-2deg); }
+    90%{ transform:translateX(-50%) rotate(2deg); }
+  }
+  .box-depth{
+    position:absolute;
+    bottom:-8px;
+    left:8px;
+    width:100%;
+    height:150px;
+    background:#E0729A;
+    border-radius:20px;
+    z-index:0;
+  }
+  .box-body{
+    position:absolute;
+    bottom:0;
+    width:100%;
+    height:150px;
+    background:linear-gradient(115deg, #FFE3EA 0%, var(--blush) 32%, var(--blush-deep) 78%, #F27FA0 100%);
+    border-radius:20px;
+    box-shadow:0 22px 34px var(--shadow), inset 0 2px 0 rgba(255,255,255,0.55);
+    z-index:1;
+  }
+  .box-body::before{
+    content:"";
+    position:absolute;
+    left:10%; top:8%;
+    width:36%;
+    height:26%;
+    background:linear-gradient(135deg, rgba(255,255,255,0.55) 0%, rgba(255,255,255,0) 100%);
+    border-radius:50%;
+    filter:blur(2px);
+  }
+  .box-body::after{
+    content:"";
+    position:absolute;
+    left:0; right:0; bottom:0;
+    height:16px;
+    background:rgba(74,51,85,0.10);
+    border-radius:0 0 16px 16px;
+  }
+  .slit{
+    position:absolute;
+    left:50%;
+    top:22px;
+    width:68px;
+    height:11px;
+    margin-left:-34px;
+    background:linear-gradient(180deg, #3C2A47 0%, #2E2038 100%);
+    border-radius:6px;
+    box-shadow:inset 0 3px 5px rgba(0,0,0,0.45);
+    z-index:2;
+  }
+  .strawberry{
+    position:absolute;
+    z-index:2;
+    pointer-events:none;
+    filter:drop-shadow(0 3px 4px rgba(74,51,85,0.22));
+  }
+  .strawberry.s1{ left:22px; top:66px; width:34px; transform:rotate(-10deg); }
+  .strawberry.s2{ right:20px; top:56px; width:30px; transform:rotate(12deg); }
+  .strawberry.s3{ left:50%; bottom:16px; width:32px; margin-left:-16px; transform:rotate(-4deg); }
+  .note{
+    position:absolute;
+    left:50%;
+    bottom:174px;
+    width:236px;
+    max-height:260px;
+    padding:30px 30px;
+    margin-left:-118px;
+    background:linear-gradient(160deg, var(--paper) 0%, #FFEFF4 100%);
+    border-radius:10px;
+    border:1px solid rgba(255,143,174,0.35);
+    box-shadow:0 16px 28px var(--shadow), 0 2px 0 rgba(92,42,68,0.06);
+    text-align:center;
+    font-family:'Nunito',sans-serif;
+    font-size:14px;
+    font-weight:600;
+    line-height:1.5;
+    color:var(--plum);
+    opacity:0;
+    transform:scale(0.15) translateY(0);
+    transform-origin:50% 100%;
+    z-index:6;
+    pointer-events:none;
+    overflow-y:auto;
+  }
+  .note::before{
+    content:"";
+    position:absolute;
+    left:14px; right:14px; top:50%;
+    border-top:1px dashed rgba(92,42,68,0.16);
+    pointer-events:none;
+  }
+  .note-flower{
+    position:absolute;
+    width:22px;
+    height:22px;
+    z-index:1;
+    pointer-events:none;
+    filter:drop-shadow(0 2px 4px rgba(92,42,68,0.18));
+  }
+  .note-flower.nf-tl{ left:6px; top:6px; transform:rotate(-14deg); }
+  .note-flower.nf-tr{ right:6px; top:6px; transform:rotate(16deg); }
+  .note-flower.nf-bl{ left:6px; bottom:6px; transform:rotate(10deg); }
+  .note-flower.nf-br{ right:6px; bottom:6px; transform:rotate(-18deg); }
+  .note-text{
+    position:relative;
+    z-index:2;
+  }
+  .note.font-md .note-text{ font-size:13px; }
+  .note.font-sm .note-text{ font-size:11.8px; line-height:1.45; }
+  .note.font-xs .note-text{ font-size:10.8px; line-height:1.4; }
+  .note.show{
+    animation:popOutOfSlit 0.6s cubic-bezier(.34,1.56,.64,1) forwards;
+  }
+  @keyframes popOutOfSlit{
+    0%{ opacity:0; transform:scale(0.15) translateY(0); }
+    45%{ opacity:1; transform:scale(0.7) translateY(-30px); }
+    75%{ opacity:1; transform:scale(1.05) translateY(-58px); }
+    100%{ opacity:1; transform:scale(1) translateY(-50px); }
+  }
+
+  .status{
+    font-size:14px;
+    color:var(--plum-soft);
+    text-align:center;
+    min-height:20px;
+    margin-bottom:8px;
+  }
+  .status strong{ color:var(--plum); }
+
+  .hint{
+    font-size:13px;
+    color:var(--plum-soft);
+    text-align:center;
+    margin-bottom:36px;
+  }
+
+  .actions{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:12px;
+    margin-top:8px;
+    width:100%;
+  }
+  .link-btn{
+    background:var(--paper);
+    border:1.5px solid var(--lavender);
+    border-radius:20px;
+    font-family:'Nunito',sans-serif;
+    font-size:13.5px;
+    font-weight:700;
+    color:var(--plum-soft);
+    cursor:pointer;
+    padding:11px 18px;
+    min-height:44px;
+    display:inline-flex;
+    align-items:center;
+    justify-content:center;
+    box-shadow:0 3px 8px var(--shadow);
+    transition:color .15s, background .15s, border-color .15s, transform .15s;
+    touch-action:manipulation;
+  }
+  .link-btn:hover{ color:#fff; background:var(--blush-deep); border-color:var(--blush-deep); transform:translateY(-1px); }
+  .link-btn:focus-visible{ outline:2px solid var(--lavender-deep); outline-offset:3px; }
+
+  /* ---- overlay ---- */
+  .overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(74,51,85,0.35);
+    display:none;
+    align-items:center;
+    justify-content:center;
+    padding:20px;
+    padding-top:calc(env(safe-area-inset-top) + 20px);
+    padding-bottom:calc(env(safe-area-inset-bottom) + 20px);
+    z-index:50;
+  }
+  .overlay.visible{ display:flex; }
+  .panel{
+    background:var(--cream);
+    border-radius:18px;
+    width:100%;
+    max-width:420px;
+    max-height:min(80vh, 80dvh);
+    display:flex;
+    flex-direction:column;
+    box-shadow:0 20px 50px rgba(74,51,85,0.3);
+  }
+  .panel-head{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:20px 22px 12px;
+  }
+  .panel-head h2{
+    font-family:'Fredoka',sans-serif;
+    font-size:20px;
+    font-weight:600;
+    margin:0;
+  }
+  .close-btn{
+    background:none;
+    border:none;
+    font-size:22px;
+    line-height:1;
+    color:var(--plum-soft);
+    cursor:pointer;
+    padding:10px;
+    min-width:44px;
+    min-height:44px;
+    border-radius:50%;
+    touch-action:manipulation;
+  }
+  .close-btn:hover{ background:rgba(74,51,85,0.08); }
+
+  .panel-body{
+    padding:6px 22px 22px;
+    overflow-y:auto;
+  }
+  .empty-msg{
+    font-size:14px;
+    color:var(--plum-soft);
+    text-align:center;
+    padding:30px 10px;
+    line-height:1.6;
+  }
+  .history-item{
+    background:var(--paper);
+    border-radius:10px;
+    padding:12px 14px;
+    margin-bottom:10px;
+    box-shadow:0 4px 10px rgba(74,51,85,0.08);
+  }
+  .history-date{
+    font-size:11.5px;
+    font-weight:700;
+    letter-spacing:0.05em;
+    text-transform:uppercase;
+    color:var(--blush-deep);
+    margin-bottom:4px;
+  }
+  .history-text{
+    font-size:14.5px;
+    font-weight:600;
+    color:var(--plum);
+    line-height:1.45;
+  }
+
+  .field-label{
+    font-size:13px;
+    font-weight:700;
+    color:var(--plum-soft);
+    display:block;
+    margin:6px 0 6px;
+  }
+  input[type="password"]{
+    width:100%;
+    font-family:'Nunito',sans-serif;
+    font-size:16px;
+    padding:12px;
+    border-radius:8px;
+    border:1.5px solid var(--lavender);
+    background:var(--paper);
+    color:var(--plum);
+    margin-bottom:10px;
+  }
+  input[type="password"]:focus{
+    outline:none;
+    border-color:var(--lavender-deep);
+  }
+  .warn-text{
+    font-size:13px;
+    color:var(--plum-soft);
+    line-height:1.5;
+    margin:0 0 14px;
+  }
+  .error-text{
+    font-size:13px;
+    color:#C1436B;
+    font-weight:700;
+    min-height:18px;
+    margin-bottom:6px;
+  }
+  .panel-actions{
+    display:flex;
+    gap:10px;
+    margin-top:4px;
+  }
+  .btn{
+    font-family:'Nunito',sans-serif;
+    font-size:14px;
+    font-weight:700;
+    border-radius:9px;
+    padding:12px 16px;
+    min-height:44px;
+    cursor:pointer;
+    border:none;
+    flex:1;
+    touch-action:manipulation;
+  }
+  .btn-quiet{
+    background:transparent;
+    color:var(--plum-soft);
+    border:1.5px solid var(--lavender);
+  }
+  .btn-quiet:hover{ background:rgba(217,204,255,0.25); }
+  .btn-danger{
+    background:var(--blush-deep);
+    color:#fff;
+  }
+  .btn-danger:hover{ background:#ff8aa8; }
+  .shake-anim{ animation:shake 0.4s ease; }
+
+  .confirm-msg{
+    font-size:14px;
+    text-align:center;
+    color:var(--plum);
+    font-weight:700;
+    padding:20px 0;
+  }
+
+  @media (max-width:400px){
+    h1{ font-size:28px; }
+    .sub{ font-size:14px; margin-bottom:32px; }
+  }
+  @media (max-width:360px){
+    h1{ font-size:25px; }
+    .eyebrow{ font-size:12px; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">one a day</div>
+  <h1>Notes For Maham</h1>
+  <p class="sub">read these every day, I hope they help whenever you feel down</p>
+
+  <div class="scene-frame" id="sceneFrame">
+  <div class="scene" id="scene">
+    <div class="ground"></div>
+    <div class="box" id="box">
+      <div class="box-depth"></div>
+      <div class="box-body"></div>
+      <div class="slit"></div>
+      <svg class="strawberry s1" viewBox="0 0 40 46" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10,9 L15,1 L20,7 L25,1 L30,9 L20,13 Z" fill="#6FBF73"/>
+        <path d="M20,44C8,44 3,30 3,21C3,12 11,7 20,7C29,7 37,12 37,21C37,30 32,44 20,44Z" fill="#EF4568"/>
+        <g fill="#FFE18C">
+          <ellipse cx="13" cy="18" rx="1.3" ry="2" transform="rotate(-20 13 18)"/>
+          <ellipse cx="20" cy="15" rx="1.3" ry="2"/>
+          <ellipse cx="27" cy="18" rx="1.3" ry="2" transform="rotate(20 27 18)"/>
+          <ellipse cx="10" cy="26" rx="1.3" ry="2" transform="rotate(-30 10 26)"/>
+          <ellipse cx="17" cy="24" rx="1.3" ry="2" transform="rotate(-5 17 24)"/>
+          <ellipse cx="24" cy="24" rx="1.3" ry="2" transform="rotate(5 24 24)"/>
+          <ellipse cx="30" cy="26" rx="1.3" ry="2" transform="rotate(30 30 26)"/>
+          <ellipse cx="14" cy="33" rx="1.3" ry="2" transform="rotate(-15 14 33)"/>
+          <ellipse cx="20" cy="35" rx="1.3" ry="2"/>
+          <ellipse cx="26" cy="33" rx="1.3" ry="2" transform="rotate(15 26 33)"/>
+        </g>
+      </svg>
+      <svg class="strawberry s2" viewBox="0 0 40 46" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10,9 L15,1 L20,7 L25,1 L30,9 L20,13 Z" fill="#6FBF73"/>
+        <path d="M20,44C8,44 3,30 3,21C3,12 11,7 20,7C29,7 37,12 37,21C37,30 32,44 20,44Z" fill="#EF4568"/>
+        <g fill="#FFE18C">
+          <ellipse cx="13" cy="18" rx="1.3" ry="2" transform="rotate(-20 13 18)"/>
+          <ellipse cx="20" cy="15" rx="1.3" ry="2"/>
+          <ellipse cx="27" cy="18" rx="1.3" ry="2" transform="rotate(20 27 18)"/>
+          <ellipse cx="10" cy="26" rx="1.3" ry="2" transform="rotate(-30 10 26)"/>
+          <ellipse cx="17" cy="24" rx="1.3" ry="2" transform="rotate(-5 17 24)"/>
+          <ellipse cx="24" cy="24" rx="1.3" ry="2" transform="rotate(5 24 24)"/>
+          <ellipse cx="30" cy="26" rx="1.3" ry="2" transform="rotate(30 30 26)"/>
+          <ellipse cx="14" cy="33" rx="1.3" ry="2" transform="rotate(-15 14 33)"/>
+          <ellipse cx="20" cy="35" rx="1.3" ry="2"/>
+          <ellipse cx="26" cy="33" rx="1.3" ry="2" transform="rotate(15 26 33)"/>
+        </g>
+      </svg>
+      <svg class="strawberry s3" viewBox="0 0 40 46" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10,9 L15,1 L20,7 L25,1 L30,9 L20,13 Z" fill="#6FBF73"/>
+        <path d="M20,44C8,44 3,30 3,21C3,12 11,7 20,7C29,7 37,12 37,21C37,30 32,44 20,44Z" fill="#EF4568"/>
+        <g fill="#FFE18C">
+          <ellipse cx="13" cy="18" rx="1.3" ry="2" transform="rotate(-20 13 18)"/>
+          <ellipse cx="20" cy="15" rx="1.3" ry="2"/>
+          <ellipse cx="27" cy="18" rx="1.3" ry="2" transform="rotate(20 27 18)"/>
+          <ellipse cx="10" cy="26" rx="1.3" ry="2" transform="rotate(-30 10 26)"/>
+          <ellipse cx="17" cy="24" rx="1.3" ry="2" transform="rotate(-5 17 24)"/>
+          <ellipse cx="24" cy="24" rx="1.3" ry="2" transform="rotate(5 24 24)"/>
+          <ellipse cx="30" cy="26" rx="1.3" ry="2" transform="rotate(30 30 26)"/>
+          <ellipse cx="14" cy="33" rx="1.3" ry="2" transform="rotate(-15 14 33)"/>
+          <ellipse cx="20" cy="35" rx="1.3" ry="2"/>
+          <ellipse cx="26" cy="33" rx="1.3" ry="2" transform="rotate(15 26 33)"/>
+        </g>
+      </svg>
+    </div>
+    <div class="note" id="note">
+      <svg class="note-flower nf-tl" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <g fill="#FF9DB6">
+          <circle cx="20" cy="10" r="7"/>
+          <circle cx="20" cy="30" r="7"/>
+          <circle cx="10" cy="20" r="7"/>
+          <circle cx="30" cy="20" r="7"/>
+        </g>
+        <circle cx="20" cy="20" r="6.5" fill="#F4C95D"/>
+      </svg>
+      <svg class="note-flower nf-tr" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <g fill="#FF9DB6">
+          <circle cx="20" cy="10" r="7"/>
+          <circle cx="20" cy="30" r="7"/>
+          <circle cx="10" cy="20" r="7"/>
+          <circle cx="30" cy="20" r="7"/>
+        </g>
+        <circle cx="20" cy="20" r="6.5" fill="#F4C95D"/>
+      </svg>
+      <div class="note-text" id="noteText"></div>
+      <svg class="note-flower nf-bl" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <g fill="#FF9DB6">
+          <circle cx="20" cy="10" r="7"/>
+          <circle cx="20" cy="30" r="7"/>
+          <circle cx="10" cy="20" r="7"/>
+          <circle cx="30" cy="20" r="7"/>
+        </g>
+        <circle cx="20" cy="20" r="6.5" fill="#F4C95D"/>
+      </svg>
+      <svg class="note-flower nf-br" viewBox="0 0 40 40" xmlns="http://www.w3.org/2000/svg">
+        <g fill="#FF9DB6">
+          <circle cx="20" cy="10" r="7"/>
+          <circle cx="20" cy="30" r="7"/>
+          <circle cx="10" cy="20" r="7"/>
+          <circle cx="30" cy="20" r="7"/>
+        </g>
+        <circle cx="20" cy="20" r="6.5" fill="#F4C95D"/>
+      </svg>
+    </div>
+  </div>
+  </div>
+
+  <p class="status" id="status">tap the box to shake it</p>
+  <p class="hint" id="hint"></p>
+
+  <div class="actions">
+    <button class="link-btn" id="historyBtn" type="button">All My Notes</button>
+    <button class="link-btn" id="resetBtn" type="button">Reset The Box</button>
+  </div>
+</div>
+
+<div class="overlay" id="historyOverlay">
+  <div class="panel">
+    <div class="panel-head">
+      <h2>All My Notes</h2>
+      <button class="close-btn" id="closeHistory" aria-label="close">&times;</button>
+    </div>
+    <div class="panel-body" id="historyList"></div>
+  </div>
+</div>
+
+<div class="overlay" id="resetOverlay">
+  <div class="panel">
+    <div class="panel-head">
+      <h2>Reset The Box</h2>
+      <button class="close-btn" id="closeReset" aria-label="close">&times;</button>
+    </div>
+    <div class="panel-body" id="resetBody">
+      <p class="warn-text">this clears every note you've opened and lets the box start fresh. type the password to continue.</p>
+      <label class="field-label" for="pwInput">password</label>
+      <input type="password" id="pwInput" placeholder="••••">
+      <p class="error-text" id="pwError"></p>
+      <div class="panel-actions">
+        <button class="btn btn-quiet" id="cancelReset" type="button">cancel</button>
+        <button class="btn btn-danger" id="confirmReset" type="button">reset</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ---------------------------------------------------------
+   REPLACE THESE 30 PLACEHOLDER NOTES WITH YOUR OWN TEXT.
+   Keep it as 30 short strings, in any order you like.
+--------------------------------------------------------- */
+const NOTES = [
+  "you give my life meaning, you make me so happy every single day, waking up every day feels worth it if you're in it, i dont need anyone except you, just being next to you calms me down",
+  "you are so pretty, so genuinely beautiful, i could drown in your eyes, wakeup, and drown again",
+  "i love the way you do your hair, and i love the way it looks when its curly, i would love to run my fingers through it",
+  "you deserve the world, you deserve so much, you are such a beautiful human being",
+  "if you could see the way you look through my eyes, I think you'd fall in love with yourself forever",
+  "I love how you hate to see me sad, it makes me feel so cared about, more than anyone else",
+  "i know things can get suffocating and like too much effort, but i think loving each other is a choice, i will never give up on loving you, and please never give up on loving me, i want to be with you maham, i love you so dearly",
+  "I'm sorry for how jealous i may get, it was just hard to like you and watch you from afar, so sometimes to see you, it reminds me of that, I just want to be your favorite boy, and you've made it clear that i am, but i hate to see you with someone else, because I dont want you to ever be with anyone else, and i want to be with you forever",
+  "you make me feel so good about myself, my beautiful girl, you make me feel so confident and happy",
+  "please dont ever think you don't deserve someone like me, you are the girl of my dreams, so please, lets keep trying every day",
+  "you are from the bottom of my heart, the most beautiful girl ive ever seen, I wish you could see it too, on the days you feel ugly, remember this please, you are the kind of beauty, kingdoms would go to war for, but id die a thousand times, just for a glance at your face",
+  "playing games and watching things with you has always helped me so much, I am so happy we got as close as we did, I hate thinking of the times we spent apart, not being there for each other, with anyone else",
+  "one day i will take you away, from all the people who make you feel bad, I will take you away from the evil world, it will be me and you, and a bunch of cats, you'll sleep in my arms and ill hold you tight, ill kiss your forehead and tell you how amazing you are",
+  "you could never disappoint me, my beautiful girl, what people expect is not your responsibility, these people that you think you disappoint, they dont know the real you, I do, and i know how beautiful you truly are, dont ever think you disappoint me, i am not one of them",
+  "I wish to be so close to you, you are prettier than the stars in the sky, my love for you grander than the universe",
+  "you are so smart, and these stupid tests that you are forced to give after being deprived of sleep and in poor conditions do not change that, you are so incredibly smart, my beautiful girl",
+  "I'm so incredibly sorry for breaking your trust, when you told me that, and I didn't realize and was joking around, you trusted me so deeply and I messed up, I'm honestly so sorry, ill spend all my time trying to earn it back",
+  "my beautiful girl, the world is so cruel to you, ill always be here at the end of the day, to hold you tight",
+  "you're a dream to be around, so fun to hang out with, theres no one id rather spend a day with than you, and if people knew you, they would feel the same",
+  "you remind me of all the adrianna lenker songs, all the daniel caeser songs, and every time it rains, i think of you",
+  "when life gets hard, i hope to be a break, I hope to be a breath of fresh air as you are for me",
+  "you are so kind, your empathy is one of your best features, you care so deeply for others as if it was you, you are so considerate of everyone near you",
+  "for all the people who make you feel excluded, remember all the people who remember you, your friends who want to hang out with you, your friends who ask you to be involved, because they know what a pleasure you all, and I hope you think of me too, who would involve no one rather than you, in anything",
+  "i hope you get everything you want in life Maham, i hope you look forward to living a long life and i hope to be a part of it",
+  "i try my best to fix the things about me, that arent perfect, just so i can be a better person for you, and i know you try to be the best partner for me you can, and you really are",
+  "you are genuinely so cute dude, like actually adorable, you're just my little baby, you make me wanna just pick you up and kiss you",
+  "I want to be a part of your future, as someone who loves you every day, it doesnt matter what form its in, i just want to be close to you Maham",
+  "your name is genuinely so cool by the way, like its actually such a pretty name, so unique, it always reminds me of strawberries and roses",
+  "I hope i can heal things that people who have hurt you caused, i hope i can make you feel better in ways you didn't think you could, even if i cant, ill do my best every day",
+  "i love you so much Maham, i love you so incredibly much, i hope i get to wake up every day and love you, you are my favourite person, there is no one id rather spend time with than you, please, keep being you, its perfect"
+];
+
+const STORAGE_KEY = "note_box_state_v1";
+const PASSWORD = "1997";
+
+let memoryState = null;
+
+function todayKey(){
+  const d = new Date();
+  const pad = n => String(n).padStart(2,"0");
+  return d.getFullYear() + "-" + pad(d.getMonth()+1) + "-" + pad(d.getDate());
+}
+
+function prettyDate(key){
+  const [y,m,d] = key.split("-").map(Number);
+  const dt = new Date(y, m-1, d);
+  return dt.toLocaleDateString(undefined, { weekday:"long", month:"long", day:"numeric" });
+}
+
+function msUntilNextMidnight(){
+  const now = new Date();
+  const next = new Date(now.getFullYear(), now.getMonth(), now.getDate()+1, 0,0,0,0);
+  return next - now;
+}
+
+function shuffle(arr){
+  const a = arr.slice();
+  for(let i=a.length-1;i>0;i--){
+    const j = Math.floor(Math.random()*(i+1));
+    [a[i],a[j]] = [a[j],a[i]];
+  }
+  return a;
+}
+
+async function loadState(){
+  try{
+    const res = await window.storage.get(STORAGE_KEY, false);
+    if(res && res.value){
+      return JSON.parse(res.value);
+    }
+  }catch(e){
+    if(memoryState) return memoryState;
+  }
+  return { bag: [], history: [] };
+}
+
+async function saveState(state){
+  memoryState = state;
+  try{
+    await window.storage.set(STORAGE_KEY, JSON.stringify(state), false);
+  }catch(e){
+    /* keep going in memory only */
+  }
+}
+
+async function clearState(){
+  memoryState = null;
+  try{
+    await window.storage.delete(STORAGE_KEY, false);
+  }catch(e){}
+}
+
+let state = null;
+
+const box = document.getElementById("box");
+const noteEl = document.getElementById("note");
+const noteTextEl = document.getElementById("noteText");
+const statusEl = document.getElementById("status");
+const hintEl = document.getElementById("hint");
+
+function setNoteText(text){
+  noteTextEl.textContent = text || "";
+  noteEl.classList.remove("font-md","font-sm","font-xs");
+  const len = (text || "").length;
+  if(len > 260) noteEl.classList.add("font-xs");
+  else if(len > 170) noteEl.classList.add("font-sm");
+  else if(len > 100) noteEl.classList.add("font-md");
+}
+
+function getTodayEntry(){
+  if(!state.history.length) return null;
+  const last = state.history[state.history.length-1];
+  return last.date === todayKey() ? last : null;
+}
+
+function renderIdle(alreadyOpen){
+  if(alreadyOpen){
+    const entry = getTodayEntry();
+    setNoteText(NOTES[entry.index] !== undefined ? NOTES[entry.index] : "");
+    noteEl.classList.add("show");
+    statusEl.innerHTML = "<strong>today's note is open</strong>";
+    startCountdown();
+    box.style.cursor = "default";
+  } else {
+    noteEl.classList.remove("show");
+    noteTextEl.textContent = "";
+    noteEl.classList.remove("font-md","font-sm","font-xs");
+    statusEl.textContent = "tap the box to shake it";
+    hintEl.textContent = "";
+    box.style.cursor = "pointer";
+  }
+}
+
+let countdownTimer = null;
+function startCountdown(){
+  if(countdownTimer) clearInterval(countdownTimer);
+  const tick = () => {
+    const ms = msUntilNextMidnight();
+    const h = Math.floor(ms/3600000);
+    const m = Math.floor((ms%3600000)/60000);
+    hintEl.textContent = "come back in " + h + "h " + m + "m for a new one";
+  };
+  tick();
+  countdownTimer = setInterval(tick, 30000);
+}
+
+async function drawNote(){
+  if(state.bag.length === 0){
+    state.bag = shuffle(NOTES.map((_,i)=>i));
+    const lastEntry = state.history[state.history.length-1];
+    if(lastEntry && state.bag[state.bag.length-1] === lastEntry.index && state.bag.length > 1){
+      // avoid the new cycle's first draw matching the previous cycle's last note
+      [state.bag[state.bag.length-1], state.bag[0]] = [state.bag[0], state.bag[state.bag.length-1]];
+    }
+  }
+  const idx = state.bag.pop();
+  state.history.push({ date: todayKey(), index: idx, time: new Date().toISOString() });
+  await saveState(state);
+  return idx;
+}
+
+async function handleBoxClick(){
+  if(getTodayEntry()) return;
+  box.removeEventListener("click", handleBoxClick);
+  statusEl.textContent = "shaking...";
+  box.classList.add("shaking");
+
+  setTimeout(async () => {
+    box.classList.remove("shaking");
+    const idx = await drawNote();
+    setNoteText(NOTES[idx] !== undefined ? NOTES[idx] : "");
+    noteEl.classList.add("show");
+    statusEl.innerHTML = "<strong>Here's todays note, my beautiful girlfriend</strong>";
+    startCountdown();
+    box.style.cursor = "default";
+  }, 560);
+}
+
+box.addEventListener("click", handleBoxClick);
+
+/* ---------- history panel ---------- */
+const historyOverlay = document.getElementById("historyOverlay");
+const historyList = document.getElementById("historyList");
+document.getElementById("historyBtn").addEventListener("click", () => {
+  renderHistory();
+  historyOverlay.classList.add("visible");
+});
+document.getElementById("closeHistory").addEventListener("click", () => {
+  historyOverlay.classList.remove("visible");
+});
+historyOverlay.addEventListener("click", (e) => {
+  if(e.target === historyOverlay) historyOverlay.classList.remove("visible");
+});
+
+function renderHistory(){
+  if(!state.history.length){
+    historyList.innerHTML = '<p class="empty-msg">no notes yet. shake the box to get your first one.</p>';
+    return;
+  }
+  const items = state.history.slice().reverse();
+  historyList.innerHTML = items.map(entry => {
+    const text = NOTES[entry.index] !== undefined ? NOTES[entry.index] : "";
+    return '<div class="history-item"><div class="history-date">' + prettyDate(entry.date) + '</div><div class="history-text">' + escapeHtml(text) + '</div></div>';
+  }).join("");
+}
+
+function escapeHtml(str){
+  const div = document.createElement("div");
+  div.textContent = str;
+  return div.innerHTML;
+}
+
+/* ---------- reset panel ---------- */
+const resetOverlay = document.getElementById("resetOverlay");
+const pwInput = document.getElementById("pwInput");
+const pwError = document.getElementById("pwError");
+const resetBody = document.getElementById("resetBody");
+
+document.getElementById("resetBtn").addEventListener("click", () => {
+  pwInput.value = "";
+  pwError.textContent = "";
+  resetOverlay.classList.add("visible");
+  setTimeout(() => pwInput.focus(), 50);
+});
+document.getElementById("closeReset").addEventListener("click", () => {
+  resetOverlay.classList.remove("visible");
+});
+resetOverlay.addEventListener("click", (e) => {
+  if(e.target === resetOverlay) resetOverlay.classList.remove("visible");
+});
+document.getElementById("cancelReset").addEventListener("click", () => {
+  resetOverlay.classList.remove("visible");
+});
+
+document.getElementById("confirmReset").addEventListener("click", doReset);
+pwInput.addEventListener("keydown", (e) => {
+  if(e.key === "Enter") doReset();
+});
+
+async function doReset(){
+  if(pwInput.value !== PASSWORD){
+    pwError.textContent = "that's not it. try again.";
+    const panel = resetOverlay.querySelector(".panel");
+    panel.classList.remove("shake-anim");
+    void panel.offsetWidth;
+    panel.classList.add("shake-anim");
+    return;
+  }
+  await clearState();
+  state = { bag: [], history: [] };
+  if(countdownTimer) clearInterval(countdownTimer);
+  renderIdle(false);
+  resetOverlay.classList.remove("visible");
+  historyOverlay.classList.remove("visible");
+}
+
+/* ---------- responsive scene scaling ---------- */
+const sceneFrame = document.getElementById("sceneFrame");
+const sceneEl = document.getElementById("scene");
+const SCENE_W = 320, SCENE_H = 380;
+
+function fitScene(){
+  const available = sceneFrame.clientWidth;
+  const scale = Math.min(1, available / SCENE_W);
+  sceneEl.style.transform = "scale(" + scale + ")";
+  sceneFrame.style.height = Math.round(SCENE_H * scale) + "px";
+}
+window.addEventListener("resize", fitScene);
+window.addEventListener("orientationchange", fitScene);
+
+/* ---------- init ---------- */
+(async function init(){
+  fitScene();
+  state = await loadState();
+  const entry = getTodayEntry();
+  renderIdle(!!entry);
+})();
+</script>
+</body>
+</html>
